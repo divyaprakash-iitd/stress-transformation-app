@@ -1,15 +1,15 @@
 {
   "files": {
     "main.css": "/stress-transformation-app/static/css/main.ef79835b.css",
-    "main.js": "/stress-transformation-app/static/js/main.0d80731c.js",
-    "static/js/453.eb27ff30.chunk.js": "/stress-transformation-app/static/js/453.eb27ff30.chunk.js",
+    "main.js": "/stress-transformation-app/static/js/main.3a87b59f.js",
+    "static/js/930.fc86e5d8.chunk.js": "/stress-transformation-app/static/js/930.fc86e5d8.chunk.js",
     "index.html": "/stress-transformation-app/index.html",
     "main.ef79835b.css.map": "/stress-transformation-app/static/css/main.ef79835b.css.map",
-    "main.0d80731c.js.map": "/stress-transformation-app/static/js/main.0d80731c.js.map",
-    "453.eb27ff30.chunk.js.map": "/stress-transformation-app/static/js/453.eb27ff30.chunk.js.map"
+    "main.3a87b59f.js.map": "/stress-transformation-app/static/js/main.3a87b59f.js.map",
+    "930.fc86e5d8.chunk.js.map": "/stress-transformation-app/static/js/930.fc86e5d8.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.ef79835b.css",
-    "static/js/main.0d80731c.js"
+    "static/js/main.3a87b59f.js"
   ]
 }
