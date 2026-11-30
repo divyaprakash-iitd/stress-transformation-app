@@ -1,46 +1,43 @@
-# Getting Started with Create React App
+# Stress Transformation Visualizer
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+An interactive tool for learning plane-stress transformation. Set σx, σy and τxy with sliders, rotate the element by
+θ, and see at once:
 
-## Available Scripts
+- the rotated stress element with the transformed stresses σx′, σy′ and τx′y′ drawn on its faces;
+- Mohr's circle, with the original point X, the transformed points X′ and Y′, and the principal stresses σ₁ and σ₂;
+- the transformed stresses, principal stresses and their plane angle θp, and the maximum in-plane shear stress.
 
-In the project directory, you can run:
+**Live:** https://dpcfd.com/stress-transformation-app/
 
-### `npm start`
+## Sign conventions
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+- Normal stress is positive in tension.
+- τxy is positive when it acts in +y on the +x face (and in +x on the +y face).
+- θ rotates the element counter-clockwise from the x axis.
+- On Mohr's circle, shear is plotted positive downwards, so the point X′ turns counter-clockwise by 2θ as the element
+  turns counter-clockwise by θ.
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+The transformation equations are
 
-### `npm test`
+```
+σx′  = (σx + σy)/2 + (σx − σy)/2 · cos 2θ + τxy · sin 2θ
+σy′  = (σx + σy)/2 − (σx − σy)/2 · cos 2θ − τxy · sin 2θ
+τx′y′ = −(σx − σy)/2 · sin 2θ + τxy · cos 2θ
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Code
 
-### `npm run build`
+- `src/stress.ts`: the transformation, principal stresses and Mohr's-circle mapping, used by every view.
+- `src/stress.test.ts`: tests of the maths (θ = 0 and 90°, invariants, principal planes, the 2θ rotation on the circle).
+- `src/components/`: the controls, the stress element and Mohr's circle (HTML canvas).
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Built with React, TypeScript and Bootstrap, starting from Create React App.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Running it
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
-
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+```
+npm install
+npm start          # development server at http://localhost:3000
+npm test           # run the tests
+npm run deploy     # build and publish to the gh-pages branch
+```
